@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobbies Light Terminal</title>
+    <style>
+        /* --- MODERN MINIMALIST LIGHT & DARK GLASS THEME --- */
+        :root {
+            --bg-main: #f8f9fa;               
+            --bg-card: rgba(255, 255, 255, 0.75); 
+            --bg-workspace: #ffffff;
+            --bg-nested: #f8f9fa;
+            --accent-green: #10b981;          
+            --accent-blue: #2563eb;           
+            --text-primary: #1e293b;          
+            --text-secondary: #64748b;        
+            --border-premium: 2px solid #e2e8f0; 
+            --border-neon-green: 2px solid rgba(16, 185, 129, 0.4);
+            --border-neon-blue: 2px solid rgba(37, 99, 235, 0.4);
+            --radius-premium: 16px;
+            --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            --frame-color: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0b0f19;               
+            --bg-card: rgba(17, 24, 39, 0.75); 
+            --bg-workspace: #111827;
+            --bg-nested: #1f2937;
+            --text-primary: #f3f4f6;          
+            --text-secondary: #9ca3af;        
+            --border-premium: 2px solid #374151; 
+            --border-neon-green: 2px solid rgba(16, 185, 129, 0.6);
+            --border-neon-blue: 2px solid rgba(37, 99, 235, 0.6);
+            --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --frame-color: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+        }
+
+        html, body {
+            min-height: 100vh;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.04) 0%, transparent 50%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            padding-bottom: 6rem; /* Extra padding so content doesn't hide behind the marquee */
+            /* GLOBAL WEBSITE FRAME BORDER */
+            border: 12px solid var(--frame-color);
+            box-shadow: inset 0 0 0 2px var(--border-premium);
+        }
+
+        /* --- STICKY LIGHT/DARK NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            width: calc(100% - 24px);
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: var(--border-premium);
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.01);
+        }
+
+        .navbar.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .reset-btn, .theme-btn {
+            background: transparent;
+            border: 2px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 0.6rem 1.6rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .theme-btn {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .reset-btn:hover {
+            background: var(--accent-green);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .theme-btn:hover {
+            background: var(--accent-blue);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        /* --- STICKY MARQUEE FOOTER --- */
+        .marquee-footer {
+            position: fixed;
+            bottom: 12px;
+            left: 12px;
+            width: calc(100% - 24px);
+            padding: 0.6rem 0;
+            z-index: 100;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: var(--border-premium);
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* --- DASHBOARD ENTRY GATEWAY --- */
+        .gateway-screen {
+            min-height: calc(100vh - 24px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: absolute;
+            width: calc(100% - 24px);
+            top: 0;
+            left: 0;
+            z-index: 10;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gateway-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96) translateY(-20px);
+        }
+
+        .gateway-title-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .gateway-title {
+            font-size: 5.5rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 40%, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gateway-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        @media (max-width: 900px) {
+            .hobby-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .hobby-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: var(--border-premium);
+            border-radius: var(--radius-premium);
+            padding: 4.5rem 2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-premium);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-8px);
+            border: var(--border-neon-green);
+            background: var(--bg-workspace);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+        }
+
+        .hobby-logo {
+            width: 80px;
+            height: 80px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 1.25;
+            transition: all 0.4s ease;
+        }
+
+        .hobby-card:hover .hobby-logo {
+            stroke: var(--accent-green);
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        .hobby-card h3 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* --- DYNAMIC WORKSPACE APPLICATIONS --- */
+        .main-content {
+            display: none;
+            padding-top: 140px;
+            min-height: calc(100vh - 24px);
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        .app-workspace {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: var(--bg-workspace);
+            border: var(--border-premium);
+            border-radius: var(--radius-premium);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.03);
+            animation: appIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .app-header {
+            border-bottom: var(--border-premium);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .app-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        /* --- GAMING PLATFORM SEGMENTS --- */
+        .gaming-section-header {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .game-menu {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .game-btn {
+            background: var(--bg-nested);
+            border: var(--border-premium);
+            color: var(--text-secondary);
+            padding: 1rem 0.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .game-btn.active, .game-btn:hover {
+            background: rgba(16, 185, 129, 0.06);
+            color: var(--accent-green);
+            border: var(--border-neon-green);
+        }
+
+        .game-viewport {
+            width: 100%;
+            height: 400px;
+            background: var(--bg-nested);
+            border-radius: var(--radius-premium);
+            border: var(--border-premium);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-viewport canvas {
+            border: var(--border-premium) !important;
+        }
+
+        /* --- LENOVO LOQ HARDWARE MATRIX MODIFIER --- */
+        .hardware-simulator {
+            background: var(--bg-nested);
+            border: var(--border-premium);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 2rem;
+        }
+
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .control-group label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .control-group select {
+            padding: 0.5rem;
+            border-radius: 6px;
+            background: var(--bg-workspace);
+            border: var(--border-premium);
+            color: var(--text-primary);
+            font-weight: 600;
+            outline: none;
+        }
+
+        .hardware-stats {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.8rem;
+            border-left: var(--border-premium);
+            padding-left: 2rem;
+        }
+
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stat-val {
+            font-family: monospace;
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        /* --- UNPLAYABLE VAULT SHOWCASE --- */
+        .showcase-vault {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .showcase-card {
+            background: var(--bg-nested);
+            border: var(--border-premium);
+            border-radius: 12px;
+            padding: 2.2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .showcase-card:hover {
+            background: var(--bg-workspace);
+            border: var(--border-neon-blue);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.06);
+        }
+
+        .showcase-logo {
+            width: 76px;
+            height: 76px;
+            margin-bottom: 0.8rem;
+        }
+
+        .showcase-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* --- AUDIO WORKSPACE --- */
+        .instrument-selector {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .selector-label {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-right: 0.5rem;
+        }
+
+        .instrument-btn {
+            background: var(--bg-nested);
+            color: var(--text-primary);
+            border: var(--border-premium);
+            padding: 0.6rem 1.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .instrument-btn.selected {
+            border: var(--border-neon-blue);
+            color: var(--accent-blue);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .instrument-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .instrument-row h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .visualizer-box {
+            width: 100%;
+            height: 80px;
+            background: var(--bg-nested);
+            border: var(--border-premium);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .piano-keyboard {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-nested);
+            padding: 0.8rem;
+            border-radius: 12px;
+            border: var(--border-premium);
+        }
+
+        .piano-key {
+            flex: 1;
+            height: 160px;
+            background: var(--bg-workspace);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 1.2rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .piano-key:active {
+            background: rgba(37, 99, 235, 0.08);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            transform: scale(0.97);
+        }
+
+        .xylo-keyboard {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-nested);
+            padding: 1rem;
+            border-radius: 12px;
+            border: var(--border-premium);
+            align-items: center;
+            height: 180px;
+        }
+
+        .xylo-bar {
+            flex: 1;
+            background: linear-gradient(to bottom, var(--accent-blue), #3b82f6);
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .xylo-bar:active {
+            transform: scale(0.95);
+            filter: brightness(1.1);
+        }
+
+        .drum-kit {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .drum-pad {
+            width: 110px;
+            height: 110px;
+            background: var(--bg-workspace);
+            color: var(--text-primary);
+            border: var(--border-premium);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            user-select: none;
+        }
+
+        .drum-pad:active {
+            transform: scale(0.94);
+            border: var(--border-neon-green);
+            color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        /* --- FINE CANVAS LAYERS --- */
+        .canvas-toolbar {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        #artCanvas {
+            background: #ffffff;
+            border: var(--border-premium);
+            border-radius: var(--radius-premium);
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+            cursor: crosshair;
+            display: block;
+        }
+
+        /* --- JOURNAL ENVIRONMENT --- */
+        .journal-textarea {
+            width: 100%;
+            height: 320px;
+            border: var(--border-premium);
+            background: var(--bg-nested);
+            border-radius: var(--radius-premium);
+            padding: 2rem;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            resize: none;
+            outline: none;
+        }
+
+        .journal-textarea:focus {
+            border: var(--border-neon-green);
+            background: var(--bg-workspace);
+        }
+
+        /* --- TICTACTOE GRID --- */
+        .ttt-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 240px;
+        }
+        .ttt-cell {
+            width: 74px;
+            height: 74px;
+            background: var(--bg-workspace);
+            border: var(--border-premium);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+            user-select: none;
+        }
+        .ttt-cell:hover {
+            background: var(--bg-nested);
+        }
+
+        @keyframes appIn {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="mainNavbar">
+        <div class="nav-brand">Workspace Center</div>
+        <div class="nav-controls">
+            <button class="theme-btn" onclick="toggleThemeSystem()">Theme</button>
+            <button class="reset-btn" onclick="returnToGateway()">Main Menu</button>
+        </div>
+    </nav>
+
+    <section class="gateway-screen" id="gatewayScreen">
+        <div class="gateway-title-container">
+            <h1 class="gateway-title">Hobbies</h1>
+            <p class="gateway-subtitle">Interactive web sandbox modules</p>
+            <button class="theme-btn" onclick="toggleThemeSystem()">Toggle Theme Mode</button>
+        </div>
+        
+        <div class="hobby-grid">
+            <div class="hobby-card" onclick="openApp('gaming')">
+                <svg class="hobby-logo" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path></svg>
+                <h3>Gaming Hub</h3>
+            </div>
+            <div class="hobby-card" onclick="openApp('music')">
+                <svg class="hobby-logo" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                <h3>Music Studio</h3>
+            </div>
+            <div class="hobby-card" onclick="openApp('painting')">
+                <svg class="hobby-logo" viewBox="0 0 24 24"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.03443 18.2422 5.56413 17.5 6.5 17.5C7.8 17.5 8 18.5 9 18.5C10 18.5 10.3 17.5 11.5 17.5C12.5 17.5 12.5 19 13.5 19C14.3 19 14.5 20.5 13.5 21.2C13.024 21.714 12.531 22 12 22Z"></path></svg>
+                <h3>Fine Canvas</h3>
+            </div>
+            <div class="hobby-card" onclick="openApp('diary')">
+                <svg class="hobby-logo" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                <h3>Journal Log</h3>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content" id="contentScreen">
+        <div class="app-workspace">
+            
+            <div class="app-header">
+                <h1 id="appTitle">Module Panel</h1>
+            </div>
+
+            <div id="gamingApp" style="display: none;">
+                <div class="gaming-section-header">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11"></polyline></svg>
+                    Playable Simulation Modules
+                </div>
+                <div class="game-menu">
+                    <button class="game-btn active" id="btn-3d" onclick="loadMiniGame('3d')">3D Tunnel</button>
+                    <button class="game-btn" id="btn-flight" onclick="loadMiniGame('flight')">3D Flight</button>
+                    <button class="game-btn" id="btn-ttt" onclick="loadMiniGame('ttt')">Tic Tac Toe</button>
+                    <button class="game-btn" id="btn-shooter" onclick="loadMiniGame('shooter')">Space Striker</button>
+                    <button class="game-btn" id="btn-snake" onclick="loadMiniGame('snake')">Retro Snake</button>
+                </div>
+                
+                <div class="game-viewport" id="gameBox"></div>
+
+                <div class="gaming-section-header" style="margin-top: 2rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"></path></svg>
+                    Lenovo LOQ Hardware Benchmarking Panel
+                </div>
+                <div class="hardware-simulator">
+                    <div class="control-panel">
+                        <div class="control-group">
+                            <label>GPU Mode</label>
+                            <select id="gpuModeSelect" onchange="updateHardwarePerformance()">
+                                <option value="quiet">Quiet (Battery Save)</option>
+                                <option value="balance" selected>Balance Mode</option>
+                                <option value="dGPU">dGPU Performance (RTX On)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>RAM Allocation</label>
+                            <select id="ramAllocSelect" onchange="updateHardwarePerformance()">
+                                <option value="4">4 GB (Standard)</option>
+                                <option value="8">8 GB (Gaming Core)</option>
+                                <option value="16" selected>16 GB (Maximum Throughput)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="hardware-stats">
+                        <div class="stat-line"><span>Estimated Engine FPS:</span><span class="stat-val" id="valFps">60 FPS</span></div>
+                        <div class="stat-line"><span>Thermal Metrics:</span><span class="stat-val" id="valTemp" style="color:var(--accent-blue);">Optimal (42°C)</span></div>
+                        <div class="stat-line"><span>Simulation Target Clock:</span><span class="stat-val" id="valClock">3.2 GHz</span></div>
+                    </div>
+                </div>
+
+                <div class="gaming-section-header" style="margin-top: 2.5rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                    High Performance Main Titles
+                </div>
+                <div class="showcase-vault">
+                    <div class="showcase-card">
+                        <svg class="showcase-logo" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#1e293b"/><rect x="7" y="7" width="10" height="10" transform="rotate(15 12 12)" fill="#ffffff"/><rect x="10" y="10" width="4" height="4" transform="rotate(15 12 12)" fill="#1e293b"/></svg>
+                        <h4>Roblox</h4>
+                    </div>
+                    <div class="showcase-card">
+                        <svg class="showcase-logo" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#10b981"/><rect x="5" y="6" width="4" height="4" fill="#1e293b"/><rect x="15" y="6" width="4" height="4" fill="#1e293b"/><rect x="9" y="10" width="6" height="5" fill="#1e293b"/><rect x="7" y="13" width="2" height="5" fill="#1e293b"/><rect x="15" y="13" width="2" height="5" fill="#1e293b"/></svg>
+                        <h4>Minecraft</h4>
+                    </div>
+                    <div class="showcase-card">
+                        <svg class="showcase-logo" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#1e293b" stroke="#2563eb" stroke-width="1.5"/><path d="M6 7h3.5l1.5 5 1.5-5H18l-4 11h-4L6 7z" fill="#ffffff"/><text x="11" y="15" fill="#10b981" font-family="Impact, sans-serif" font-weight="900" font-size="6.5px">V</text></svg>
+                        <h4>GTA V</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div id="musicApp" style="display: none;">
+                <div class="instrument-selector">
+                    <span class="selector-label">Walkband Core:</span>
+                    <button class="instrument-btn selected" id="inst-piano" onclick="setInstrument('piano')">Acoustic Piano</button>
+                    <button class="instrument-btn" id="inst-guitar" onclick="setInstrument('guitar')">Classical Guitar</button>
+                    <button class="instrument-btn" id="inst-synth" onclick="setInstrument('synth')">Electric Synth</button>
+                </div>
+                
+                <div class="visualizer-box">
+                    <canvas id="audioVisualizer" width="850" height="80"></canvas>
+                </div>
+
+                <div class="instrument-container">
+                    <div class="instrument-row">
+                        <h4>Melodic Polyphony Deck</h4>
+                        <div class="piano-keyboard">
+                            <div class="piano-key" onclick="playWave(261.63, 'C')">C</div>
+                            <div class="piano-key" onclick="playWave(293.66, 'D')">D</div>
+                            <div class="piano-key" onclick="playWave(329.63, 'E')">E</div>
+                            <div class="piano-key" onclick="playWave(349.23, 'F')">F</div>
+                            <div class="piano-key" onclick="playWave(392.00, 'G')">G</div>
+                            <div class="piano-key" onclick="playWave(440.00, 'A')">A</div>
+                            <div class="piano-key" onclick="playWave(493.88, 'B')">B</div>
+                        </div>
+                    </div>
+
+                    <div class="instrument-row">
+                        <h4>Acoustic Xylophone Bar</h4>
+                        <div class="xylo-keyboard">
+                            <div class="xylo-bar" style="height: 100%;" onclick="playWave(523.25, 'C5')"></div>
+                            <div class="xylo-bar" style="height: 92%;" onclick="playWave(587.33, 'D5')"></div>
+                            <div class="xylo-bar" style="height: 84%;" onclick="playWave(659.25, 'E5')"></div>
+                            <div class="xylo-bar" style="height: 76%;" onclick="playWave(698.46, 'F5')"></div>
+                            <div class="xylo-bar" style="height: 68%;" onclick="playWave(783.99, 'G5')"></div>
+                            <div class="xylo-bar" style="height: 60%;" onclick="playWave(880.00, 'A5')"></div>
+                        </div>
+                    </div>
+
+                    <div class="instrument-row">
+                        <h4>Transient Percussive Pads</h4>
+                        <div class="drum-kit">
+                            <div class="drum-pad" onclick="triggerDrum('kick')">BASE KICK</div>
+                            <div class="drum-pad" onclick="triggerDrum('snare')">SNARE</div>
+                            <div class="drum-pad" onclick="triggerDrum('hat')">HI-HAT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="paintingApp" style="display: none;">
+                <div class="canvas-toolbar">
+                    <label>Ink Color: <input type="color" id="paintColor" value="#10b981" style="background:transparent; border:none; cursor:pointer;"></label>
+                    <label>Weight: <input type="range" min="2" max="24" value="6" id="paintSize" style="accent-color:var(--accent-green);"></label>
+                    <button class="reset-btn" style="padding:0.4rem 1.2rem;" onclick="clearCanvas()">Clear Board</button>
+                </div>
+                <canvas id="artCanvas" width="850" height="400"></canvas>
+            </div>
+
+            <div id="diaryApp" style="display: none;">
+                <textarea class="journal-textarea" placeholder="Record your journal entry logs here..."></textarea>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- STICKY MARQUEE FOOTER -->
+    <footer class="marquee-footer">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            Created by Arogya Panta
+        </marquee>
+    </footer>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let selectedInstrument = 'piano';
+        let visualizerPoints = [];
+        let globalSpeedMultiplier = 1.0;
+
+        // --- DARK / LIGHT THEME SYSTEM ---
+        function toggleThemeSystem() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if(currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // --- HARDWARE BENCHMARK MANAGER ---
+        function updateHardwarePerformance() {
+            const gpu = document.getElementById('gpuModeSelect').value;
+            const ram = document.getElementById('ramAllocSelect').value;
+            
+            let baseFps = 30;
+            let temp = 38;
+            let clock = 2.4;
+
+            if (gpu === 'balance') { baseFps = 60; temp = 52; clock = 3.2; }
+            if (gpu === 'dGPU') { baseFps = 144; temp = 74; clock = 4.1; }
+
+            if (ram === '8') baseFps += 15;
+            if (ram === '16') baseFps += 35;
+
+            globalSpeedMultiplier = baseFps / 60;
+
+            document.getElementById('valFps').innerText = `${baseFps} FPS`;
+            document.getElementById('valClock').innerText = `${clock} GHz`;
+            
+            const tempEl = document.getElementById('valTemp');
+            tempEl.innerText = `${temp}°C`;
+            if(temp > 70) {
+                tempEl.innerText += " (Thermal Load)";
+                tempEl.style.color = "#ef4444";
+            } else {
+                tempEl.style.color = "var(--accent-green)";
+            }
+        }
+
+        // --- VISUALIZER ENGINE DECK ---
+        function initVisualizerEngine() {
+            const canvas = document.getElementById('audioVisualizer');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            function renderVis() {
+                if(document.getElementById('musicApp').style.display === 'none') return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.strokeStyle = selectedInstrument === 'piano' ? 'var(--accent-green)' : 'var(--accent-blue)';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                
+                for(let i=0; i<canvas.width; i+=10) {
+                    let offset = Math.sin(i * 0.05 + Date.now() * 0.01) * 5;
+                    if(visualizerPoints[Math.floor(i/10)] > 0) {
+                        offset += (Math.random() - 0.5) * visualizerPoints[Math.floor(i/10)];
+                        visualizerPoints[Math.floor(i/10)] *= 0.88; 
+                    }
+                    let y = canvas.height/2 + offset;
+                    if(i === 0) ctx.moveTo(i, y);
+                    else ctx.lineTo(i, y);
+                }
+                ctx.stroke();
+                requestAnimationFrame(renderVis);
+            }
+            visualizerPoints = new Array(85).fill(0);
+            renderVis();
+        }
+
+        function setInstrument(type) {
+            selectedInstrument = type;
+            document.querySelectorAll('.instrument-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById(`inst-${type}`).classList.add('selected');
+        }
+
+        function playWave(freq, note) {
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            if (selectedInstrument === 'piano') {
+                osc.type = 'triangle';
+                gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 1.2);
+            } else if (selectedInstrument === 'guitar') {
+                osc.type = 'sawtooth';
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.02, audioCtx.currentTime + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.8);
+            } else {
+                osc.type = 'square';
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.6);
+            }
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.5);
+
+            for(let k=0; k<visualizerPoints.length; k++) {
+                visualizerPoints[k] = Math.random() * 45;
+            }
+        }
+
+        function triggerDrum(drumType) {
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            if(drumType === 'kick') {
+                osc.frequency.setValueAtTime(110, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.12);
+            } else if(drumType === 'snare') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(240, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.15);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(850, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.05);
+            }
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.2);
+
+            for(let k=0; k<visualizerPoints.length; k++) {
+                visualizerPoints[k] = Math.random() * 30;
+            }
+        }
+
+        function openApp(appId) {
+            document.getElementById('gatewayScreen').classList.add('hidden');
+            document.getElementById('contentScreen').style.display = 'block';
+            document.getElementById('mainNavbar').classList.add('visible');
+
+            document.getElementById('gamingApp').style.display = 'none';
+            document.getElementById('musicApp').style.display = 'none';
+            document.getElementById('paintingApp').style.display = 'none';
+            document.getElementById('diaryApp').style.display = 'none';
+
+            window.currentGameLoop = null;
+
+            if(appId === 'gaming') {
+                document.getElementById('appTitle').innerText = "Gaming Engine Hub";
+                document.getElementById('gamingApp').style.display = 'block';
+                loadMiniGame('3d');
+            } else if(appId === 'music') {
+                document.getElementById('appTitle').innerText = "Walkband Music Center";
+                document.getElementById('musicApp').style.display = 'block';
+                setTimeout(initVisualizerEngine, 50);
+            } else if(appId === 'painting') {
+                document.getElementById('appTitle').innerText = "Fine Creative Canvas";
+                document.getElementById('paintingApp').style.display = 'block';
+                initCanvasEngine();
+            } else if(appId === 'diary') {
+                document.getElementById('appTitle').innerText = "Personal Log Book";
+                document.getElementById('diaryApp').style.display = 'block';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToGateway() {
+            window.currentGameLoop = null;
+            document.getElementById('gatewayScreen').classList.remove('hidden');
+            document.getElementById('contentScreen').style.display = 'none';
+            document.getElementById('mainNavbar').classList.remove('visible');
+        }
+
+        function loadMiniGame(gameName) {
+            window.currentGameLoop = null; 
+            document.querySelectorAll('.game-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById(`btn-${gameName}`);
+            if(activeBtn) activeBtn.classList.add('active');
+
+            const vp = document.getElementById('gameBox');
+            vp.innerHTML = '';
+
+            if (gameName === '3d') {
+                vp.innerHTML = `<canvas id="threeDCanvas" width="400" height="340" style="background:#ffffff; border-radius:8px;"></canvas>
+                <p style="font-size:0.75rem; margin-top:0.6rem; color:var(--text-secondary); font-weight:600;">Left / Right Arrows to Steer Vehicle</p>`;
+                init3DGame();
+            } else if (gameName === 'flight') {
+                vp.innerHTML = `<canvas id="flightCanvas" width="400" height="340" style="background:#ffffff; border-radius:8px;"></canvas>
+                <p style="font-size:0.75rem; margin-top:0.6rem; color:var(--text-secondary); font-weight:600;">Left/Right/Up/Down Arrow keys to pilot the starship</p>`;
+                initFlightGame();
+            } else if (gameName === 'ttt') {
+                vp.innerHTML = `
+                    <div class="ttt-grid">
+                        <div class="ttt-cell" onclick="playTTT(this,0)"></div><div class="ttt-cell" onclick="playTTT(this,1)"></div><div class="ttt-cell" onclick="playTTT(this,2)"></div>
+                        <div class="ttt-cell" onclick="playTTT(this,3)"></div><div class="ttt-cell" onclick="playTTT(this,4)"></div><div class="ttt-cell" onclick="playTTT(this,5)"></div>
+                        <div class="ttt-cell" onclick="playTTT(this,6)"></div><div class="ttt-cell" onclick="playTTT(this,7)"></div><div class="ttt-cell" onclick="playTTT(this,8)"></div>
+                    </div><p id="tttStatus" style="margin-top:1.2rem; font-weight:700; color:var(--accent-green);">Turn Active Player: X</p>`;
+                window.tttState = ["","","","","","","","",""];
+                window.tttActive = true;
+                window.tttTurn = "X";
+            } else if (gameName === 'shooter') {
+                vp.innerHTML = `<canvas id="shooterCanvas" width="400" height="340" style="background:#ffffff; border-radius:8px;"></canvas>
+                <p style="font-size:0.75rem; margin-top:0.6rem; color:var(--text-secondary); font-weight:600;">Left/Right Arrow to Move | Spacebar to Fire Lasers</p>`;
+                initShooterGame();
+            } else if (gameName === 'snake') {
+                vp.innerHTML = `<canvas id="snakeCanvas" width="400" height="320" style="background:#ffffff; border-radius:8px;"></canvas>
+                <p style="font-size:0.75rem; margin-top:0.6rem; color:var(--text-secondary); font-weight:600;">Use Keyboard Arrow Keys to Turn the Snake</p>`;
+                initSnakeGame();
+            }
+        }
+
+        function init3DGame() {
+            const canvas = document.getElementById('threeDCanvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let playerX = 0;
+            let time = 0;
+            let obstacles = [{ z: 5, x: -0.2 }, { z: 12, x: 0.3 }, { z: 18, x: -0.4 }];
+
+            document.onkeydown = (e) => {
+                if(e.key === "ArrowLeft") playerX -= 0.1;
+                if(e.key === "ArrowRight") playerX += 0.1;
+            };
+
+            function draw3D() {
+                if(window.currentGameLoop !== '3d') return;
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0,0,canvas.width,canvas.height);
+
+                let cx = canvas.width / 2;
+                let cy = canvas.height / 2;
+                time += 0.02 * globalSpeedMultiplier;
+
+                for(let i = 1; i < 8; i++) {
+                    let z = ((i - time) % 8);
+                    if(z <= 0) z += 8;
+                    let radius = 300 / z;
+                    ctx.strokeStyle = `rgba(16, 185, 129, ${0.7 - (z/8)})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius, 0, Math.PI*2);
+                    ctx.stroke();
+                }
+
+                let currentSpeed = 0.04 * globalSpeedMultiplier;
+                obstacles.forEach((obs) => {
+                    obs.z -= currentSpeed;
+                    if(obs.z <= 0.1) {
+                        obs.z = 20;
+                        obs.x = (Math.random() * 1.2) - 0.6;
+                    }
+                    let screenX = cx + ((obs.x - playerX) * 380) / obs.z;
+                    let screenY = cy + (60 / obs.z);
+                    let size = 40 / obs.z;
+
+                    if(obs.z < 8) {
+                        ctx.fillStyle = "var(--accent-blue)";
+                        ctx.fillRect(screenX - size/2, screenY - size/2, size, size);
+
+                        if(obs.z < 1.2 && obs.z > 0.4 && Math.abs(obs.x - playerX) < 0.15) {
+                            time = -999;
+                        }
+                    }
+                });
+
+                if(time < 0) {
+                    ctx.fillStyle = "#1e293b";
+                    ctx.font = "bold 14px sans-serif";
+                    ctx.fillText("COLLISION DETECTED. RESETTING...", cx - 110, cy);
+                    return;
+                }
+
+                ctx.fillStyle = "var(--accent-green)";
+                ctx.fillRect(cx - 7, cy + 70, 14, 14);
+
+                requestAnimationFrame(draw3D);
+            }
+            window.currentGameLoop = '3d';
+            draw3D();
+        }
+
+        function initFlightGame() {
+            const canvas = document.getElementById('flightCanvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let position = { x: 0, y: -15 };
+            let rings = [{x: -20, z: 12}, {x: 30, z: 24}, {x: 5, z: 36}];
+            let points = 0;
+
+            document.onkeydown = (e) => {
+                if(e.key === "ArrowLeft") position.x -= 4;
+                if(e.key === "ArrowRight") position.x += 4;
+                if(e.key === "ArrowUp") position.y -= 3;
+                if(e.key === "ArrowDown") position.y += 3;
+            };
+
+            function runFlight() {
+                if(window.currentGameLoop !== 'flight') return;
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0,0,canvas.width,canvas.height);
+
+                let cx = canvas.width / 2;
+                let cy = canvas.height / 2 + 30;
+
+                ctx.strokeStyle = "#cbd5e1";
+                for(let line = -120; line <= 120; line += 30) {
+                    ctx.beginPath();
+                    ctx.moveTo(cx + line * 0.3, cy - 60);
+                    ctx.lineTo(cx + line * 2.5, cy + 40);
+                    ctx.stroke();
+                }
+
+                rings.forEach(ring => {
+                    ring.z -= 0.25 * globalSpeedMultiplier;
+                    if(ring.z <= 1) {
+                        ring.z = 40;
+                        ring.x = (Math.random() * 140) - 70;
+                        points += 10;
+                        triggerDrum('hat');
+                    }
+
+                    let sX = cx + ((ring.x - position.x) * 12) / (ring.z * 0.1);
+                    let sY = cy - (180 / ring.z) + (position.y * 0.4);
+                    let diameter = 140 / ring.z;
+
+                    ctx.strokeStyle = "var(--accent-blue)";
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(sX, sY, diameter / 2, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+
+                ctx.fillStyle = "var(--accent-green)";
+                ctx.beginPath();
+                ctx.moveTo(cx, cy + position.y);
+                ctx.lineTo(cx - 12, cy + position.y + 20);
+                ctx.lineTo(cx + 12, cy + position.y + 20);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = "var(--text-primary)";
+                ctx.font = "bold 12px sans-serif";
+                ctx.fillText(`SCORE: ${points}`, 15, 25);
+
+                requestAnimationFrame(runFlight);
+            }
+            window.currentGameLoop = 'flight';
+            runFlight();
+        }
+
+        function playTTT(cell, index) {
+            if(!window.tttActive || window.tttState[index] !== "") return;
+            window.tttState[index] = window.tttTurn;
+            cell.innerText = window.tttTurn;
+            cell.style.color = window.tttTurn === "X" ? "var(--accent-green)" : "var(--accent-blue)";
+            
+            if(checkTTTWin()) {
+                document.getElementById('tttStatus').innerText = `Player ${window.tttTurn} Wins Module Run!`;
+                window.tttActive = false;
+                return;
+            }
+            if(!window.tttState.includes("")) {
+                document.getElementById('tttStatus').innerText = "Matrix Lockout (Draw)";
+                window.tttActive = false;
+                return;
+            }
+            window.tttTurn = window.tttTurn === "X" ? "O" : "X";
+            document.getElementById('tttStatus').innerText = `Turn Active Player: ${window.tttTurn}`;
+        }
+
+        function checkTTTWin() {
+            const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            for(let l of lines) {
+                if(window.tttState[l[0]] && window.tttState[l[0]] === window.tttState[l[1]] && window.tttState[l[0]] === window.tttState[l[2]]) return true;
+            }
+            return false;
+        }
+
+        function initShooterGame() {
+            const canvas = document.getElementById('shooterCanvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let player = { x: 180, y: 300, w: 32, h: 14 };
+            let lasers = [];
+            let rocks = [];
+            let score = 0;
+
+            document.onkeydown = (e) => {
+                if(e.key === "ArrowLeft" && player.x > 0) player.x -= 20;
+                if(e.key === "ArrowRight" && player.x < canvas.width - player.w) player.x += 20;
+                if(e.key === " " || e.key === "Spacebar") {
+                    lasers.push({ x: player.x + 14, y: player.y, w: 4, h: 8 });
+                    triggerDrum('hat');
+                }
+            };
+
+            function engineLoop() {
+                if (window.currentGameLoop !== 'shooter') return;
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0,0,canvas.width,canvas.height);
+
+                ctx.fillStyle = "var(--accent-green)";
+                ctx.fillRect(player.x, player.y, player.w, player.h);
+
+                ctx.fillStyle = "var(--accent-blue)";
+                lasers.forEach((l, li) => {
+                    l.y -= 6 * globalSpeedMultiplier;
+                    ctx.fillRect(l.x, l.y, l.w, l.h);
+                    if(l.y < 0) lasers.splice(li, 1);
+                });
+
+                if(Math.random() < 0.03 * globalSpeedMultiplier) {
+                    rocks.push({ x: Math.random() * (canvas.width - 20), y: -20, w: 18, h: 18 });
+                }
+
+                ctx.fillStyle = "#94a3b8";
+                rocks.forEach((r, ri) => {
+                    r.y += 2 * globalSpeedMultiplier;
+                    ctx.fillRect(r.x, r.y, r.w, r.h);
+
+                    lasers.forEach((l, li) => {
+                        if(l.x < r.x + r.w && l.x + l.w > r.x && l.y < r.y + r.h && l.y + l.h > r.y) {
+                            rocks.splice(ri, 1);
+                            lasers.splice(li, 1);
+                            score += 10;
+                            triggerDrum('snare');
+                        }
+                    });
+
+                    if(r.y > canvas.height) rocks.splice(ri, 1);
+                    if(r.x < player.x + player.w && r.x + r.w > player.x && r.y < player.y + player.h && r.y + r.h > player.y) {
+                        score = -1;
+                    }
+                });
+
+                if(score === -1) {
+                    ctx.fillStyle = "#1e293b";
+                    ctx.font = "14px sans-serif";
+                    ctx.fillText("MODULE TERMINATED. ATTEMPT OVER.", 80, 160);
+                    return;
+                }
+
+                ctx.fillStyle = "#1e293b";
+                ctx.font = "bold 12px sans-serif";
+                ctx.fillText(`SCORE: ${score}`, 15, 25);
+
+                requestAnimationFrame(engineLoop);
+            }
+            window.currentGameLoop = 'shooter';
+            engineLoop();
+        }
+
+        function initSnakeGame() {
+            const canvas = document.getElementById('snakeCanvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let grid = 16;
+            let snake = [{x: 160, y: 160}, {x: 144, y: 160}, {x: 128, y: 160}];
+            let dx = grid, dy = 0;
+            let food = {x: 240, y: 96};
+            let lastTime = 0;
+
+            document.onkeydown = (e) => {
+                if (e.key === "ArrowLeft" && dx === 0) { dx = -grid; dy = 0; }
+                if (e.key === "ArrowRight" && dx === 0) { dx = grid; dy = 0; }
+                if (e.key === "ArrowUp" && dy === 0) { dy = -grid; dx = 0; }
+                if (e.key === "ArrowDown" && dy === 0) { dy = grid; dx = 0; }
+            };
+
+            function snakeUpdate(timestamp) {
+                if (window.currentGameLoop !== 'snake') return;
+                requestAnimationFrame(snakeUpdate);
+
+                if (!lastTime) lastTime = timestamp;
+                
+                let frameDelay = 110 / globalSpeedMultiplier;
+                if (timestamp - lastTime < frameDelay) return; 
+                lastTime = timestamp;
+
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0,0,canvas.width,canvas.height);
+
+                const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+                
+                if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height) {
+                    window.currentGameLoop = null;
+                    ctx.fillStyle = "#1e293b";
+                    ctx.font = "14px sans-serif";
+                    ctx.fillText("SNAKE CRASHED. RESET INTERACTION.", 70, 160);
+                    return;
+                }
+
+                snake.unshift(head);
+
+                if (head.x === food.x && head.y === food.y) {
+                    triggerDrum('snare');
+                    food.x = Math.floor(Math.random() * (canvas.width/grid)) * grid;
+                    food.y = Math.floor(Math.random() * (canvas.height/grid)) * grid;
+                } else {
+                    snake.pop();
+                }
+
+                ctx.fillStyle = "var(--accent-blue)";
+                ctx.fillRect(food.x, food.y, grid-2, grid-2);
+
+                ctx.fillStyle = "var(--accent-green)";
+                snake.forEach(part => ctx.fillRect(part.x, part.y, grid-2, grid-2));
+            }
+            window.currentGameLoop = 'snake';
+            requestAnimationFrame(snakeUpdate);
+        }
+
+        let canvas, ctx, painting = false;
+        function initCanvasEngine() {
+            canvas = document.getElementById('artCanvas');
+            ctx = canvas.getContext('2d');
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            canvas.onmousedown = (e) => { painting = true; draw(e); };
+            canvas.onmouseup = () => { painting = false; ctx.beginPath(); };
+            canvas.onmousemove = (e) => { draw(e); };
+        }
+
+        function draw(e) {
+            if(!painting) return;
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineWidth = document.getElementById('paintSize').value;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = document.getElementById('paintColor').value;
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function clearCanvas() { 
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height); 
+        }
+    </script>
+</body>
+</html>
